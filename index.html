@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="my" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoiPulse — တိုင်းရင်းသားဘာသာစကားစုံ ဝေါဟာရနှင့် Reference Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes loiPulseRing {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.75;
+      }
+      50% {
+        transform: scale(1.18);
+        opacity: 0.25;
+      }
+    }
+
+    @keyframes wovenShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .loi-woven-bar {
+      background: linear-gradient(90deg, #059669, #dc2626, #f59e0b, #10b981, #b91c1c);
+      background-size: 240% 240%;
+      animation: wovenShift 8s ease infinite;
+    }
+
+    .loi-pulse-dot {
+      animation: loiPulseRing 2.2s ease-in-out infinite;
+    }
+
+    .loi-heritage-card {
+      background: radial-gradient(circle at top right, rgba(220, 38, 38, 0.14), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.16), transparent 60%),
+                  rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .loi-heritage-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(248, 113, 113, 0.55);
+      box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.22),
+                  0 6px 18px -6px rgba(220, 38, 38, 0.22);
+    }
+
+    .loi-hero-glow {
+      background: radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.24), transparent 45%),
+                  radial-gradient(circle at 88% 22%, rgba(220, 38, 38, 0.22), transparent 45%),
+                  radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.12), transparent 50%),
+                  linear-gradient(145deg, #042f24 0%, #090d16 52%, #2a0912 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 selection:bg-emerald-500/30">
+  <!-- Ethnic Woven Top Stripe -->
+  <div class="loi-woven-bar h-2 w-full"></div>
+
+  <header class="sticky top-0 z-20 border-b border-red-500/20 bg-slate-950/95 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-red-700 text-base font-extrabold text-amber-200 ring-1 ring-amber-400/40">
+          <span class="loi-pulse-dot absolute inset-0 rounded-xl border border-emerald-400/50"></span>
+          <span class="relative">LP</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-extrabold text-white sm:text-lg">LoiPulse</h1>
+            <span class="rounded-full border border-red-400/40 bg-red-500/15 px-2 py-0.5 text-[10px] font-bold text-red-200">
+              HERITAGE PULSE
+            </span>
+          </div>
+          <p class="text-[11px] text-emerald-300">Ethnic Languages • Social Reference • Research</p>
+        </div>
+      </div>
+
+      <button type="button" onclick="openAddModal()"
+        class="rounded-xl bg-gradient-to-r from-emerald-600 to-red-600 px-3 py-2 text-xs font-bold text-white shadow-md shadow-red-950/40 hover:from-emerald-500 hover:to-red-500 transition">
+        + ဝေါဟာရ / Ref ထည့်ရန်
+      </button>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 pb-20 pt-5">
+    <!-- Hero & Search -->
+    <section class="loi-hero-glow rounded-3xl border border-emerald-500/25 p-5 shadow-xl">
+      <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-950/70 px-3 py-1 text-[11px] font-semibold text-emerald-300">
+        <span class="h-2 w-2 rounded-full bg-red-500"></span>
+        တောင်တန်းမြေပြန့် ဘာသာစကားစုံ ယဉ်ကျေးမှု မှတ်တမ်း
+      </div>
+
+      <h2 class="mt-2.5 text-xl font-extrabold text-white sm:text-2xl">
+        တောင်တန်းမြေပြန့် ဘာသာစကားစုံ <span class="text-amber-300">Realtime Reference</span> <span class="text-red-400">ဗဟိုချက်</span>
+      </h2>
+      <p class="mt-1.5 text-xs text-slate-300 sm:text-sm">
+        ကချင်၊ ကယား၊ ကရင်၊ ချင်း၊ ဗမာ၊ မွန်၊ ရခိုင်၊ ရှမ်း နှင့် နိုင်ငံတကာဘာသာစကားများကို Social Media Reference များနှင့် ချိတ်ဆက်လေ့လာနိုင်ပါသည်။
+      </p>
+
+      <div class="mt-4 flex flex-col gap-2.5 sm:flex-row">
+        <input id="searchWord" type="text" oninput="renderEntries()"
+          placeholder="စကားလုံး၊ အဓိပ္ပာယ်၊ ဘာသာစကား သို့မဟုတ် Platform (TikTok, YouTube...) ရှာရန်..."
+          class="w-full rounded-2xl border border-emerald-500/25 bg-slate-950/85 px-4 py-2.5 text-xs text-white placeholder-slate-400 focus:border-red-400/60 focus:outline-none sm:text-sm" />
+
+        <select id="langFilter" onchange="renderEntries()"
+          class="rounded-2xl border border-red-500/30 bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-amber-200 focus:outline-none">
+          <option value="ALL">ဘာသာစကား အားလုံး</option>
+          <option value="ကချင် (Jinghpaw)">ကချင် (Jinghpaw)</option>
+          <option value="ကယား (Kayah)">ကယား (Kayah)</option>
+          <option value="ကရင် (Kayin)">ကရင် (Kayin)</option>
+          <option value="ချင်း (Chin)">ချင်း (Chin)</option>
+          <option value="ဗမာ (Myanmar)">ဗမာ (Myanmar)</option>
+          <option value="မွန် (Mon)">မွန် (Mon)</option>
+          <option value="ရခိုင် (Rakhine)">ရခိုင် (Rakhine)</option>
+          <option value="ရှမ်း (Shan)">ရှမ်း (Shan)</option>
+          <option value="International / English">International / English</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Menu Tabs -->
+    <nav class="mt-5 flex flex-wrap gap-2">
+      <button type="button" data-view="dictionary" onclick="switchView('dictionary')"
+        class="view-btn rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow">
+        1. Dictionary &amp; Refs
+      </button>
+      <button type="button" data-view="research" onclick="switchView('research')"
+        class="view-btn rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:border-red-400/40">
+        2. Research Lab
+      </button>
+      <button type="button" data-view="sync" onclick="switchView('sync')"
+        class="view-btn rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:border-emerald-400/40">
+        3. Realtime Sync &amp; Backup
+      </button>
+    </nav>
+
+    <!-- Dynamic Content -->
+    <section id="contentArea" class="mt-5 space-y-4"></section>
+  </main>
+
+  <!-- Add Entry Modal -->
+  <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-lg rounded-3xl border border-emerald-500/35 bg-slate-900 p-5 shadow-2xl">
+      <div class="loi-woven-bar mb-3 h-1.5 w-full rounded-full"></div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-base font-bold text-white">ဝေါဟာရသစ် နှင့် Reference ထည့်ရန်</h3>
+        <button type="button" onclick="closeAddModal()" class="text-sm text-slate-400 hover:text-white">✕</button>
+      </div>
+
+      <form onsubmit="handleAddEntry(event)" class="mt-4 space-y-3">
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label class="block text-xs font-semibold text-emerald-300">ဘာသာစကား</label>
+            <select id="inLang" class="mt-1 w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white">
+              <option>ကချင် (Jinghpaw)</option>
+              <option>ကယား (Kayah)</option>
+              <option>ကရင် (Kayin)</option>
+              <option>ချင်း (Chin)</option>
+              <option selected>ဗမာ (Myanmar)</option>
+              <option>မွန် (Mon)</option>
+              <option>ရခိုင် (Rakhine)</option>
+              <option>ရှမ်း (Shan)</option>
+              <option>International / English</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-red-300">Social Reference Source</label>
+            <select id="inPlatform" class="mt-1 w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white">
+              <option>YouTube</option>
+              <option>TikTok</option>
+              <option>Facebook</option>
+              <option>Instagram</option>
+              <option>Field / Research Note</option>
+            </select>
+          </div>
+        </div>
+
+        <input id="inTerm" type="text" required placeholder="ဝေါဟာရ / စကားလုံး (ဥပမာ - Mungdan / မြေပြင် / တောင်တန်း)"
+          class="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white" />
+
+        <input id="inMeaning" type="text" required placeholder="အဓိပ္ပာယ် နှင့် နှိုင်းယှဉ်ဘာသာစကား"
+          class="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white" />
+
+        <input id="inRefUrl" type="url" placeholder="Reference Link (https://... TikTok, Facebook, Instagram, YouTube)"
+          class="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white" />
+
+        <textarea id="inResearchNote" rows="2" placeholder="Research / Cultural Context Note (အသုံးပြုပုံ၊ ဒေသအဓိပ္ပာယ် မှတ်စု)"
+          class="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white"></textarea>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddModal()" class="rounded-xl border border-white/15 px-4 py-2 text-xs text-slate-300">ပိတ်ရန်</button>
+          <button type="submit" class="rounded-xl bg-gradient-to-r from-emerald-600 to-red-600 px-4 py-2 text-xs font-bold text-white">သိမ်းမည်</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'loipulse_entries_v1';
+    let currentView = 'dictionary';
+
+    const SEED_DATA = [
+      {
+        id: 1,
+        lang: 'ကချင် (Jinghpaw)',
+        term: 'Mungdan',
+        meaning: 'နိုင်ငံ / ဒေသ / ပြည်နယ် (Myanmar: နိုင်ငံ/ဒေသ • English: Land / Country)',
+        platform: 'YouTube',
+        refUrl: 'https://www.youtube.com',
+        note: 'ယဉ်ကျေးမှုတေးသီချင်းများနှင့် ဒေသဆိုင်ရာ ဆွေးနွေးမှုများတွင် အသုံးများသော ဝေါဟာရ။',
+        updatedAt: 'Realtime Ready'
+      },
+      {
+        id: 2,
+        lang: 'ရှမ်း (Shan)',
+        term: 'လွိုင် (Loi)',
+        meaning: 'တောင် / ကုန်းမြင့် (Myanmar: တောင် • English: Mountain / Hill)',
+        platform: 'TikTok',
+        refUrl: 'https://www.tiktok.com',
+        note: 'ရှမ်းနှင့် မြောက်ပိုင်းဒေသ ဘာသာစကားများတွင် တောင်တန်းအမည်များနှင့် တွဲဖက်တွေ့ရသည်။',
+        updatedAt: 'Realtime Ready'
+      },
+      {
+        id: 3,
+        lang: 'ဗမာ (Myanmar)',
+        term: 'ယဉ်ကျေးမှုအမွေအနှစ်',
+        meaning: 'ဘိုးဘွားစဉ်ဆက် လက်ဆင့်ကမ်း ဘာသာစကား၊ ဓလေ့နှင့် မှတ်တမ်းများ (English: Cultural Heritage)',
+        platform: 'Facebook',
+        refUrl: 'https://www.facebook.com',
+        note: 'မျိုးဆက်သစ်များ ဘာသာစကား မပျောက်ကွယ်စေရန် ထိန်းသိမ်းရေး ဆွေးနွေးချက်များတွင် အဓိက ပါဝင်သည်။',
+        updatedAt: 'Realtime Ready'
+      }
+    ];
+
+    let entries = loadEntries();
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : SEED_DATA;
+      } catch (e) {
+        return SEED_DATA;
+      }
+    }
+
+    function saveEntries() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      } catch (e) {}
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        const active = btn.getAttribute('data-view') === view;
+        btn.className = active
+          ? 'view-btn rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow'
+          : 'view-btn rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:border-red-400/40';
+      });
+      renderEntries();
+    }
+
+    function getFiltered() {
+      const q = (document.getElementById('searchWord')?.value || '').trim().toLowerCase();
+      const lang = document.getElementById('langFilter')?.value || 'ALL';
+      return entries.filter(item => {
+        const matchLang = lang === 'ALL' || item.lang === lang;
+        const blob = `${item.lang} ${item.term} ${item.meaning} ${item.platform} ${item.note}`.toLowerCase();
+        const matchQ = !q || blob.includes(q);
+        return matchLang && matchQ;
+      });
+    }
+
+    function renderEntries() {
+      const area = document.getElementById('contentArea');
+      const list = getFiltered();
+
+      if (currentView === 'dictionary') {
+        if (!list.length) {
+          area.innerHTML = `<div class="loi-heritage-card rounded-2xl p-6 text-center text-xs text-slate-400">ရှာဖွေမှုနှင့် ကိုက်ညီသော ဝေါဟာရ မရှိသေးပါ။</div>`;
+          return;
+        }
+        area.innerHTML = `<div class="grid gap-3 sm:grid-cols-2">${list.map(item => `
+          <article class="loi-heritage-card rounded-2xl p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">${item.lang}</span>
+              <span class="rounded-full border border-red-400/30 bg-red-500/15 px-2 py-0.5 text-[11px] font-semibold text-red-200">${item.platform}</span>
+            </div>
+            <h3 class="mt-2.5 text-base font-extrabold text-white">${item.term}</h3>
+            <p class="mt-1 text-xs text-slate-200">${item.meaning}</p>
+            <p class="mt-2 text-[11px] text-slate-400">${item.note || ''}</p>
+            ${item.refUrl ? `<a href="${item.refUrl}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block rounded-xl border border-amber-400/30 bg-slate-950/90 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-slate-800">Reference ဖွင့်ရန် ↗</a>` : ''}
+          </article>
+        `).join('')}</div>`;
+      } else if (currentView === 'research') {
+        area.innerHTML = `
+          <div class="loi-heritage-card rounded-2xl p-4">
+            <h3 class="text-sm font-bold text-amber-300">Linguistic Research &amp; Cross-Language Notes</h3>
+            <p class="mt-1 text-xs text-slate-300">စုစုပေါင်း မှတ်တမ်း ${entries.length} ခု ရှိနေပါသည်။ ဝေါဟာရအသစ် ထည့်သွင်းပြီး အဓိပ္ပာယ် နှိုင်းယှဉ်ချက်များ စုဆောင်းနိုင်ပါသည်။</p>
+            <div class="mt-3 space-y-2.5">
+              ${list.map(item => `
+                <div class="rounded-xl border border-white/10 bg-black/40 p-3">
+                  <p class="text-xs font-bold text-emerald-300">[${item.lang}] <span class="text-white">${item.term}</span></p>
+                  <p class="mt-1 text-xs text-slate-300">${item.note || item.meaning}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      } else if (currentView === 'sync') {
+        area.innerHTML = `
+          <div class="loi-heritage-card rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-emerald-300">Realtime Reference Sync &amp; JSON Export</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              TikTok၊ Facebook၊ Instagram၊ YouTube တို့မှ Reference Link များနှင့် မှတ်စုများကို ချက်ချင်း ထည့်သွင်းသိမ်းဆည်းနိုင်ပြီး JSON Data အဖြစ် Backup ထုတ်ယူနိုင်ပါသည်။
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportJson()" class="rounded-xl bg-gradient-to-r from-emerald-600 to-red-600 px-3.5 py-2 text-xs font-bold text-white">Download JSON</button>
+              <button type="button" onclick="resetDemo()" class="rounded-xl border border-white/15 px-3.5 py-2 text-xs font-semibold text-slate-300">Reset Sample Data</button>
+            </div>
+            <pre id="jsonBox" class="max-h-60 overflow-auto rounded-xl border border-emerald-500/20 bg-black/65 p-3 text-[11px] text-emerald-200">${JSON.stringify(entries, null, 2)}</pre>
+          </div>`;
+      }
+    }
+
+    function openAddModal() {
+      const m = document.getElementById('addModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeAddModal() {
+      const m = document.getElementById('addModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function handleAddEntry(e) {
+      e.preventDefault();
+      const newItem = {
+        id: Date.now(),
+        lang: document.getElementById('inLang').value,
+        platform: document.getElementById('inPlatform').value,
+        term: document.getElementById('inTerm').value.trim(),
+        meaning: document.getElementById('inMeaning').value.trim(),
+        refUrl: document.getElementById('inRefUrl').value.trim(),
+        note: document.getElementById('inResearchNote').value.trim(),
+        updatedAt: new Date().toLocaleTimeString()
+      };
+      entries.unshift(newItem);
+      saveEntries();
+      e.target.reset();
+      closeAddModal();
+      switchView('dictionary');
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'loipulse-data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetDemo() {
+      entries = [...SEED_DATA];
+      saveEntries();
+      renderEntries();
+    }
+
+    renderEntries();
+  </script>
+</body>
+</html>
